@@ -2,7 +2,6 @@
 
 一个基于 `Vite + React + TypeScript + shadcn/ui` 的后台模板，内置路由、表格、主题切换、国际化、表单、测试与基础工程化配置，适合作为中后台项目起点。
 
-
 ## Overview
 
 - `React 19` + `TypeScript`

@@ -1,4 +1,5 @@
 ---
+
 name: "✨ Feature Request"
 about: Suggest an idea for improving Shadcn-Admin
 title: "[Feature Request]: "

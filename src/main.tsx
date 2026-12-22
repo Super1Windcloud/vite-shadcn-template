@@ -24,7 +24,6 @@ const queryClient = new QueryClient({
 	defaultOptions: {
 		queries: {
 			retry: (failureCount, error) => {
-				// biome-ignore lint/suspicious/noConsole: Development logging is intentional.
 				if (import.meta.env.DEV) console.log({ failureCount, error });
 
 				if (failureCount >= 0 && import.meta.env.DEV) return false;
@@ -90,7 +89,11 @@ declare module "@tanstack/react-router" {
 }
 
 // Render the app
-const rootElement = document.getElementById("root")!;
+const rootElement = document.getElementById("root");
+if (!rootElement) {
+	throw new Error("Missing application mount point #root");
+}
+
 if (!rootElement.innerHTML) {
 	const root = ReactDOM.createRoot(rootElement);
 	root.render(

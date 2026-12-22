@@ -7,6 +7,24 @@ import { TasksImportDialog } from "./tasks-import-dialog";
 
 vi.mock("@/lib/show-submitted-data", () => ({ showSubmittedData: vi.fn() }));
 
+function Harness({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
+	const [open, setOpen] = useState(true);
+	return (
+		<>
+			<button type="button" onClick={() => setOpen(true)}>
+				Reopen
+			</button>
+			<TasksImportDialog
+				open={open}
+				onOpenChange={(val) => {
+					onOpenChange(val);
+					setOpen(val);
+				}}
+			/>
+		</>
+	);
+}
+
 describe("TasksImportDialog", () => {
 	beforeEach(() => vi.clearAllMocks());
 
@@ -20,7 +38,7 @@ describe("TasksImportDialog", () => {
 			level: 2,
 			name: /Import Tasks/i,
 		});
-		const desc = getByText("Import tasks quickly from a CSV file");
+		const desc = getByText("Import tasks quickly from a CSV file.");
 		const fileInput = getByLabelText("File");
 		const closeButtons = getByRole("dialog")
 			.getByRole("button", { name: "Close" })
@@ -79,25 +97,7 @@ describe("TasksImportDialog", () => {
 	it("closes the dialog when Close is clicked", async () => {
 		const onOpenChange = vi.fn();
 
-		function Harness() {
-			const [open, setOpen] = useState(true);
-			return (
-				<>
-					<button type="button" onClick={() => setOpen(true)}>
-						Reopen
-					</button>
-					<TasksImportDialog
-						open={open}
-						onOpenChange={(val) => {
-							onOpenChange(val);
-							setOpen(val);
-						}}
-					/>
-				</>
-			);
-		}
-
-		const { getByRole } = await render(<Harness />);
+		const { getByRole } = await render(<Harness onOpenChange={onOpenChange} />);
 
 		const closeButtonX = getByRole("dialog")
 			.getByRole("button", {

@@ -1,8 +1,9 @@
-import type { Table } from "@tanstack/react-table";
+import type { RowData, Table } from "@tanstack/react-table";
 import { ArrowUpDown, CircleArrowUp, Download, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { DataTableBulkActions as BulkActionsToolbar } from "@/components/data-table";
+import type { DataTableFeatures } from "@/components/data-table/features";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -20,11 +21,11 @@ import { priorities, statuses } from "../data/data";
 import type { Task } from "../data/schema";
 import { TasksMultiDeleteDialog } from "./tasks-multi-delete-dialog";
 
-type DataTableBulkActionsProps<TData> = {
-	table: Table<TData>;
+type DataTableBulkActionsProps<TData extends RowData> = {
+	table: Table<DataTableFeatures, TData>;
 };
 
-export function DataTableBulkActions<TData>({
+export function DataTableBulkActions<TData extends RowData>({
 	table,
 }: DataTableBulkActionsProps<TData>) {
 	const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);

@@ -1,17 +1,12 @@
 import {
+	type ColumnVisibilityState,
 	flexRender,
-	getCoreRowModel,
-	getFacetedRowModel,
-	getFacetedUniqueValues,
-	getFilteredRowModel,
-	getPaginationRowModel,
-	getSortedRowModel,
 	type SortingState,
-	useReactTable,
-	type VisibilityState,
+	useTable,
 } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 import { DataTablePagination, DataTableToolbar } from "@/components/data-table";
+import { dataTableFeatures } from "@/components/data-table/features";
 import {
 	Table,
 	TableBody,
@@ -36,7 +31,8 @@ type DataTableProps = {
 export function UsersTable({ data, search, navigate }: DataTableProps) {
 	// Local UI-only states
 	const [rowSelection, setRowSelection] = useState({});
-	const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+	const [columnVisibility, setColumnVisibility] =
+		useState<ColumnVisibilityState>({});
 	const [sorting, setSorting] = useState<SortingState>([]);
 
 	// Local state management for table (uncomment to use local-only state, not synced with URL)
@@ -63,7 +59,8 @@ export function UsersTable({ data, search, navigate }: DataTableProps) {
 		],
 	});
 
-	const table = useReactTable({
+	const table = useTable({
+		features: dataTableFeatures,
 		data,
 		columns,
 		state: {
@@ -79,12 +76,6 @@ export function UsersTable({ data, search, navigate }: DataTableProps) {
 		onRowSelectionChange: setRowSelection,
 		onSortingChange: setSorting,
 		onColumnVisibilityChange: setColumnVisibility,
-		getPaginationRowModel: getPaginationRowModel(),
-		getCoreRowModel: getCoreRowModel(),
-		getFilteredRowModel: getFilteredRowModel(),
-		getSortedRowModel: getSortedRowModel(),
-		getFacetedRowModel: getFacetedRowModel(),
-		getFacetedUniqueValues: getFacetedUniqueValues(),
 	});
 
 	useEffect(() => {

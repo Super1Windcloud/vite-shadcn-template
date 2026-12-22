@@ -10,6 +10,24 @@ vi.mock("@/lib/utils", async (orig) => ({
 	sleep: vi.fn(() => Promise.resolve()),
 }));
 
+function Harness({ table }: Pick<ReturnType<typeof createTableMock>, "table">) {
+	const [open, setOpen] = useState(true);
+	return (
+		<>
+			<button type="button" onClick={() => setOpen(true)}>
+				Reopen
+			</button>
+			{open ? (
+				<TasksMultiDeleteDialog
+					open={open}
+					onOpenChange={setOpen}
+					table={table}
+				/>
+			) : null}
+		</>
+	);
+}
+
 describe("TasksMultiDeleteDialog", () => {
 	beforeEach(() => vi.clearAllMocks());
 
@@ -25,7 +43,7 @@ describe("TasksMultiDeleteDialog", () => {
 			name: /Delete 2 tasks/i,
 		});
 		const desc = getByText(
-			"Are you sure you want to delete the selected tasks?",
+			/Are you sure you want to delete the selected tasks\?/,
 		);
 		const confirmDeleteInput = getByRole("textbox", {
 			name: /Confirm by typing "DELETE"/i,
@@ -78,25 +96,7 @@ describe("TasksMultiDeleteDialog", () => {
 	it("resets the confirm delete input when the dialog is closed and reopened", async () => {
 		const { table } = createTableMock();
 
-		function Harness() {
-			const [open, setOpen] = useState(true);
-			return (
-				<>
-					<button type="button" onClick={() => setOpen(true)}>
-						Reopen
-					</button>
-					{open ? (
-						<TasksMultiDeleteDialog
-							open={open}
-							onOpenChange={setOpen}
-							table={table}
-						/>
-					) : null}
-				</>
-			);
-		}
-
-		const { getByRole } = await render(<Harness />);
+		const { getByRole } = await render(<Harness table={table} />);
 
 		const confirmDeleteInput = getByRole("textbox", {
 			name: /Confirm by typing "DELETE"/i,

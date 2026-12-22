@@ -1,8 +1,9 @@
-import type { Table } from "@tanstack/react-table";
+import type { RowData, Table } from "@tanstack/react-table";
 import { Mail, Trash2, UserCheck, UserX } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { DataTableBulkActions as BulkActionsToolbar } from "@/components/data-table";
+import type { DataTableFeatures } from "@/components/data-table/features";
 import { Button } from "@/components/ui/button";
 import {
 	Tooltip,
@@ -13,11 +14,11 @@ import { sleep } from "@/lib/utils";
 import type { User } from "../data/schema";
 import { UsersMultiDeleteDialog } from "./users-multi-delete-dialog";
 
-type DataTableBulkActionsProps<TData> = {
-	table: Table<TData>;
+type DataTableBulkActionsProps<TData extends RowData> = {
+	table: Table<DataTableFeatures, TData>;
 };
 
-export function DataTableBulkActions<TData>({
+export function DataTableBulkActions<TData extends RowData>({
 	table,
 }: DataTableBulkActionsProps<TData>) {
 	const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);

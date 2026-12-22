@@ -17,8 +17,8 @@
 		@apply min-h-svh w-full bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar;
 	}
 
-	/* Override Radix scroll locking for sticky headers */
 	body[data-scroll-locked] {
+		/* biome-ignore lint/complexity/noImportantStyles: Radix injects overflow hidden with !important, which breaks sticky headers. */
 		overflow: unset !important;
 	}
 
@@ -27,14 +27,14 @@
 	[role="button"]:not(:disabled) {
 		cursor: pointer;
 	}
+}
 
-	/* Prevent focus zoom on mobile devices */
-	@media screen and (max-width: 767px) {
-		input,
-		select,
-		textarea {
-			font-size: 16px !important;
-		}
+/* Keep mobile form text above Tailwind's utility layer to prevent focus zoom. */
+@media screen and (max-width: 767px) {
+	input,
+	select,
+	textarea {
+		font-size: 16px;
 	}
 }
 

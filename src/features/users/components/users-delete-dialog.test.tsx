@@ -21,6 +21,24 @@ const MOCK_USER: User = {
 	updatedAt: new Date("2026-02-02"),
 };
 
+function Harness() {
+	const [open, setOpen] = useState(true);
+	return (
+		<>
+			<button type="button" onClick={() => setOpen(true)}>
+				Reopen
+			</button>
+			{open ? (
+				<UsersDeleteDialog
+					open={open}
+					onOpenChange={setOpen}
+					currentRow={MOCK_USER}
+				/>
+			) : null}
+		</>
+	);
+}
+
 describe("UsersDeleteDialog", () => {
 	beforeEach(() => vi.clearAllMocks());
 
@@ -83,24 +101,6 @@ describe("UsersDeleteDialog", () => {
 	});
 
 	it("resets the username input when the dialog is closed and reopened", async () => {
-		function Harness() {
-			const [open, setOpen] = useState(true);
-			return (
-				<>
-					<button type="button" onClick={() => setOpen(true)}>
-						Reopen
-					</button>
-					{open ? (
-						<UsersDeleteDialog
-							open={open}
-							onOpenChange={setOpen}
-							currentRow={MOCK_USER}
-						/>
-					) : null}
-				</>
-			);
-		}
-
 		const { getByRole } = await render(<Harness />);
 
 		const usernameInput = getByRole("textbox", { name: /Username/i });

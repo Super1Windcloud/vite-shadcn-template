@@ -7,6 +7,18 @@ import { UsersInviteDialog } from "./users-invite-dialog";
 
 vi.mock("@/lib/show-submitted-data", () => ({ showSubmittedData: vi.fn() }));
 
+function Harness() {
+	const [open, setOpen] = useState(true);
+	return (
+		<>
+			<button type="button" onClick={() => setOpen(true)}>
+				Reopen
+			</button>
+			<UsersInviteDialog open={open} onOpenChange={setOpen} />
+		</>
+	);
+}
+
 describe("UsersInviteDialog", () => {
 	beforeEach(() => vi.clearAllMocks());
 
@@ -78,18 +90,6 @@ describe("UsersInviteDialog", () => {
 	});
 
 	it("resets entered values when the dialog is closed and reopened", async () => {
-		function Harness() {
-			const [open, setOpen] = useState(true);
-			return (
-				<>
-					<button type="button" onClick={() => setOpen(true)}>
-						Reopen
-					</button>
-					<UsersInviteDialog open={open} onOpenChange={setOpen} />
-				</>
-			);
-		}
-
 		const { getByRole } = await render(<Harness />);
 
 		const EMAIL_VALUE = "test@example.com";
@@ -136,7 +136,7 @@ describe("UsersInviteDialog", () => {
 
 		const roleSelect = getByRole("combobox", { name: /Role/i });
 		await userEvent.click(roleSelect);
-		await userEvent.click(getByRole("option", { name: ROLE_VALUE }));
+		await userEvent.click(getByRole("option", { name: "Superadmin" }));
 
 		const descInput = getByRole("textbox", { name: /Description/i });
 		await userEvent.fill(descInput, DESC_VALUE);

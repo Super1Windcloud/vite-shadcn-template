@@ -16,6 +16,18 @@ const MOCK_TASK = {
 	priority: "medium",
 } as const satisfies Task;
 
+function Harness() {
+	const [open, setOpen] = useState(true);
+	return (
+		<>
+			<button type="button" onClick={() => setOpen(true)}>
+				Reopen
+			</button>
+			<TasksMutateDrawer open={open} onOpenChange={setOpen} />
+		</>
+	);
+}
+
 describe("TasksMutateDrawer", () => {
 	beforeEach(() => vi.clearAllMocks());
 
@@ -47,15 +59,13 @@ describe("TasksMutateDrawer", () => {
 
 		const titleInput = getByRole("textbox", { name: /Title/i });
 		const statusSelect = getByRole("combobox", { name: /Status/i });
-		const labelRadio = getByRole("radio", { name: MOCK_TASK.label });
-		const priorityRadio = getByRole("radio", { name: MOCK_TASK.priority });
+		const labelRadio = getByRole("radio", { name: "Feature" });
+		const priorityRadio = getByRole("radio", { name: "Medium" });
 
 		await expect.element(title).toBeInTheDocument();
 		await expect.element(desc).toBeInTheDocument();
 		await expect.element(titleInput).toHaveValue(MOCK_TASK.title);
-		await expect
-			.element(statusSelect)
-			.toHaveTextContent(new RegExp(MOCK_TASK.status, "i"));
+		await expect.element(statusSelect).toHaveTextContent("In Progress");
 		await expect.element(labelRadio).toBeChecked();
 		await expect.element(priorityRadio).toBeChecked();
 	});
@@ -130,18 +140,6 @@ describe("TasksMutateDrawer", () => {
 	});
 
 	it("resets entered values when the sheet is closed and reopened", async () => {
-		function Harness() {
-			const [open, setOpen] = useState(true);
-			return (
-				<>
-					<button type="button" onClick={() => setOpen(true)}>
-						Reopen
-					</button>
-					<TasksMutateDrawer open={open} onOpenChange={setOpen} />
-				</>
-			);
-		}
-
 		const { getByRole } = await render(<Harness />);
 
 		const titleInput = getByRole("textbox", { name: /Title/i });
@@ -151,7 +149,7 @@ describe("TasksMutateDrawer", () => {
 		const statusSelect = getByRole("combobox", { name: /Status/i });
 		await userEvent.click(statusSelect);
 		await userEvent.click(getByRole("option", { name: /Todo/i }));
-		await expect.element(statusSelect).toHaveTextContent(/Todo/i);
+		await expect.element(statusSelect).toHaveTextContent("Todo");
 
 		const labelRadio = getByRole("radio", { name: /^Documentation$/i });
 		await userEvent.click(labelRadio);
@@ -172,7 +170,7 @@ describe("TasksMutateDrawer", () => {
 		await userEvent.click(reopenButton);
 
 		await expect.element(titleInput).toHaveValue("");
-		await expect.element(statusSelect).not.toHaveTextContent(/Todo/i);
+		await expect.element(statusSelect).not.toHaveTextContent("Todo");
 		await expect.element(labelRadio).not.toBeChecked();
 		await expect.element(priorityRadio).not.toBeChecked();
 	});

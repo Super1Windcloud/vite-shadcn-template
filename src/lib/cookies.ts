@@ -1,8 +1,3 @@
-/**
- * Cookie utility functions using manual document.cookie approach
- * Replaces js-cookie dependency for better consistency
- */
-
 const DEFAULT_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 /**
@@ -30,6 +25,7 @@ export function setCookie(
 ): void {
 	if (typeof document === "undefined") return;
 
+	// biome-ignore lint/suspicious/noDocumentCookie: Auth and settings must read changes synchronously, including immediately after reset.
 	document.cookie = `${name}=${value}; path=/; max-age=${maxAge}`;
 }
 
@@ -37,7 +33,5 @@ export function setCookie(
  * Remove a cookie by setting its max age to 0
  */
 export function removeCookie(name: string): void {
-	if (typeof document === "undefined") return;
-
-	document.cookie = `${name}=; path=/; max-age=0`;
+	setCookie(name, "", 0);
 }

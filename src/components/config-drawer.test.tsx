@@ -6,7 +6,8 @@ import { DirectionProvider } from "@/context/direction-provider";
 import { LayoutProvider } from "@/context/layout-provider";
 import { LocaleProvider } from "@/context/locale-provider";
 import { ThemeProvider } from "@/context/theme-provider";
-import "@/i18n";
+import { i18n } from "@/i18n";
+import { defaultLocale } from "@/i18n/settings";
 import { getCookie, setCookie } from "@/lib/cookies";
 import { clearCookies } from "@/test-utils/cookies";
 import { ConfigDrawer } from "./config-drawer";
@@ -41,10 +42,11 @@ async function openDrawer(screen: RenderResult) {
 }
 
 describe("ConfigDrawer (integration)", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		vi.clearAllMocks();
 
 		clearCookies();
+		await i18n.changeLanguage(defaultLocale);
 		void document.documentElement.removeAttribute("lang");
 
 		document.documentElement.classList.remove("light", "dark");
@@ -56,7 +58,9 @@ describe("ConfigDrawer (integration)", () => {
 
 		await openDrawer(screen);
 
-		const drawer = screen.getByRole("dialog", { name: /theme settings/i });
+		const drawer = screen.getByRole("dialog", {
+			name: /^Preference Settings$/i,
+		});
 
 		await expect.element(drawer).toBeInTheDocument();
 

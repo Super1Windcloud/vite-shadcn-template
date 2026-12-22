@@ -3,7 +3,6 @@ import { toast } from "sonner";
 
 export function handleServerError(error: unknown) {
 	if (import.meta.env.DEV) {
-		// biome-ignore lint/suspicious/noConsole: Development logging is intentional.
 		console.log(error);
 	}
 

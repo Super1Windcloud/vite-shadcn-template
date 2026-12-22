@@ -11,6 +11,31 @@ import {
 } from "@/components/ui/form";
 import { PasswordInput } from "./password-input";
 
+function PasswordInLabeledForm() {
+	const form = useForm<{ password: string }>({
+		defaultValues: { password: "" },
+	});
+
+	return (
+		<Form {...form}>
+			<form>
+				<FormField
+					control={form.control}
+					name="password"
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel>Password</FormLabel>
+							<FormControl>
+								<PasswordInput {...field} />
+							</FormControl>
+						</FormItem>
+					)}
+				/>
+			</form>
+		</Form>
+	);
+}
+
 describe("PasswordInput", () => {
 	it("renders the password input correctly", async () => {
 		const { getByPlaceholder, getByRole } = await render(
@@ -62,31 +87,6 @@ describe("PasswordInput", () => {
 	});
 
 	it("works with FormLabel and react-hook-form field spread", async () => {
-		function PasswordInLabeledForm() {
-			const form = useForm<{ password: string }>({
-				defaultValues: { password: "" },
-			});
-
-			return (
-				<Form {...form}>
-					<form>
-						<FormField
-							control={form.control}
-							name="password"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Password</FormLabel>
-									<FormControl>
-										<PasswordInput {...field} />
-									</FormControl>
-								</FormItem>
-							)}
-						/>
-					</form>
-				</Form>
-			);
-		}
-
 		const { getByLabelText } = await render(<PasswordInLabeledForm />);
 
 		const password = getByLabelText(/^Password$/i);

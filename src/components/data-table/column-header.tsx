@@ -4,7 +4,8 @@ import {
 	CaretSortIcon,
 	EyeNoneIcon,
 } from "@radix-ui/react-icons";
-import type { Column } from "@tanstack/react-table";
+import type { Column, RowData } from "@tanstack/react-table";
+import type { DataTableFeatures } from "@/components/data-table/features";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -15,13 +16,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-type DataTableColumnHeaderProps<TData, TValue> =
-	React.HTMLAttributes<HTMLDivElement> & {
-		column: Column<TData, TValue>;
-		title: string;
-	};
+type DataTableColumnHeaderProps<
+	TData extends RowData,
+	TValue,
+> = React.HTMLAttributes<HTMLDivElement> & {
+	column: Column<DataTableFeatures, TData, TValue>;
+	title: string;
+};
 
-export function DataTableColumnHeader<TData, TValue>({
+export function DataTableColumnHeader<TData extends RowData, TValue>({
 	column,
 	title,
 	className,

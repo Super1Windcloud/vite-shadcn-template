@@ -1,18 +1,13 @@
 import { getRouteApi } from "@tanstack/react-router";
 import {
+	type ColumnVisibilityState,
 	flexRender,
-	getCoreRowModel,
-	getFacetedRowModel,
-	getFacetedUniqueValues,
-	getFilteredRowModel,
-	getPaginationRowModel,
-	getSortedRowModel,
 	type SortingState,
-	useReactTable,
-	type VisibilityState,
+	useTable,
 } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 import { DataTablePagination, DataTableToolbar } from "@/components/data-table";
+import { dataTableFeatures } from "@/components/data-table/features";
 import {
 	Table,
 	TableBody,
@@ -38,7 +33,8 @@ export function TasksTable({ data }: DataTableProps) {
 	// Local UI-only states
 	const [rowSelection, setRowSelection] = useState({});
 	const [sorting, setSorting] = useState<SortingState>([]);
-	const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+	const [columnVisibility, setColumnVisibility] =
+		useState<ColumnVisibilityState>({});
 
 	// Local state management for table (uncomment to use local-only state, not synced with URL)
 	// const [globalFilter, onGlobalFilterChange] = useState('')
@@ -65,7 +61,8 @@ export function TasksTable({ data }: DataTableProps) {
 		],
 	});
 
-	const table = useReactTable({
+	const table = useTable({
+		features: dataTableFeatures,
 		data,
 		columns,
 		state: {
@@ -87,12 +84,6 @@ export function TasksTable({ data }: DataTableProps) {
 
 			return id.includes(searchValue) || title.includes(searchValue);
 		},
-		getCoreRowModel: getCoreRowModel(),
-		getFilteredRowModel: getFilteredRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
-		getSortedRowModel: getSortedRowModel(),
-		getFacetedRowModel: getFacetedRowModel(),
-		getFacetedUniqueValues: getFacetedUniqueValues(),
 		onPaginationChange,
 		onGlobalFilterChange,
 		onColumnFiltersChange,
