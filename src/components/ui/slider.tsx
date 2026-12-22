@@ -1,7 +1,8 @@
+"use client";
+
+import { cn } from "cn";
 import { Slider as SliderPrimitive } from "radix-ui";
 import * as React from "react";
-
-import { cn } from "@/lib/utils";
 
 function Slider({
 	className,
@@ -47,10 +48,11 @@ function Slider({
 					)}
 				/>
 			</SliderPrimitive.Track>
-			{_values.map((value) => (
+			{Array.from({ length: _values.length }, (_, index) => (
 				<SliderPrimitive.Thumb
 					data-slot="slider-thumb"
-					key={value}
+					// biome-ignore lint/suspicious/noArrayIndexKey: Thumb slots are fixed. Keying by value remounts the thumb during a drag.
+					key={index}
 					className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
 				/>
 			))}

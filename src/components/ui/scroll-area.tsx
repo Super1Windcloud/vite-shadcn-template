@@ -1,7 +1,8 @@
+"use client";
+
+import { cn } from "cn";
 import { ScrollArea as ScrollAreaPrimitive } from "radix-ui";
 import type * as React from "react";
-
-import { cn } from "@/lib/utils";
 
 type ScrollAreaOrientation = "horizontal" | "vertical" | "both";
 
